@@ -45,6 +45,11 @@ sensor:
       - timestamp
     device_class: temperature
     state_class: measurement
+    availability: >-
+     {{ value_json is mapping
+        and value_json.temp is number
+        and value_json.timestamp is number
+        and 0 <= as_timestamp(now()) - value_json.timestamp <= 3600 }}
 
 group: !include groups.yaml
 automation: !include automations.yaml
@@ -75,7 +80,7 @@ climate:
     min_cycle_duration:
       minutes: 5
     away_temp: 16
-    precision: 0.1
+    precision: 0.5
 
 homekit:
   filter:
