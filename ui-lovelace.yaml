@@ -6,7 +6,7 @@ views:
         cards:
           - entity: media_player.yamaha
             type: custom:mini-media-player
-            max_volume: "60"
+            max_volume: '60'
             shortcuts:
               columns: 3
               column_height: 30
@@ -15,20 +15,20 @@ views:
                   type: service
                   id: script.yamaha_set_speaker
                   data:
-                    speakerA: "true"
-                    speakerB: "false"
+                    speakerA: 'true'
+                    speakerB: 'false'
                 - name: B
                   type: service
                   id: script.yamaha_set_speaker
                   data:
-                    speakerA: "false"
-                    speakerB: "true"
+                    speakerA: 'false'
+                    speakerB: 'true'
                 - name: A+B
                   type: service
                   id: script.yamaha_set_speaker
                   data:
-                    speakerA: "true"
-                    speakerB: "true"
+                    speakerA: 'true'
+                    speakerB: 'true'
                 - name: Worldwide FM
                   type: playlist
                   id: presets:1
@@ -252,18 +252,10 @@ views:
                   service_data:
                     entity_id: cover.all_blinds
                 icon_height: 24px
-          - entity: climate.heating
-            type: custom:simple-thermostat
-            header:
-              toggle:
-                entity: switch.heating_on
-            layout:
-              step: row
-            control: false
-            step_layout: row
-            hide:
-              temperature: true
-              state: true
+          - type: thermostat
+            entity: climate.heating
+            features:
+              - type: climate-hvac-modes
           - type: entities
             entities:
               - entity: input_boolean.heat_in_the_morning
@@ -275,7 +267,7 @@ views:
           - entities:
               - entity: person.martin
               - entity: switch.home
-            title: ""
+            title: ''
             type: entities
           - type: entities
             entities:
@@ -283,7 +275,7 @@ views:
               - entity: binary_sensor.freezer_door
           - entities:
               - entity: fan.trainer_fan
-            title: ""
+            title: ''
             type: entities
     path: default_view
     title: Home
