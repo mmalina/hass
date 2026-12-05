@@ -347,3 +347,73 @@
   - action: script.turn_on
     data:
       entity_id: script.apple_tv_sleep
+- id: armchair_switch_lighting
+  alias: Armchair Switch Lighting
+  mode: restart
+  triggers:
+  - trigger: event
+    event_type: deconz_event
+    event_data:
+      unique_id: '94:34:69:ff:fe:78:92:9b'
+  variables:
+    button_event: >-
+      {{ trigger.event.data.event if trigger is defined and trigger.platform == 'event' else 0 }}
+  conditions:
+  - condition: template
+    value_template: '{{ button_event in [1002, 2002, 1001, 2001, 1003, 2003] }}'
+  actions:
+  - choose:
+    - conditions: '{{ button_event == 1002 }}'
+      sequence:
+      - variables:
+          normal_scene: scene.normal
+          tv_scene: scene.tv
+          room_lit: >-
+            {{ expand('light.center', 'light.tv_wall', 'light.tv_lamp')
+               | selectattr('state', 'eq', 'on') | list | count > 0 }}
+      - if: >-
+          {{ room_lit and (
+             expand(state_attr('cover.all_blinds', 'entity_id') or [])
+             | selectattr('state', 'in', ['open', 'opening']) | list | count > 0) }}
+        then:
+        - action: cover.close_cover
+          target:
+            entity_id: cover.all_blinds
+        else:
+        - action: scene.turn_on
+          target:
+            entity_id: >-
+              {% set normal_last = as_timestamp(states(normal_scene), 0) %}
+              {% set tv_last = as_timestamp(states(tv_scene), 0) %}
+              {% set tv_available = expand(tv_scene)
+                 | rejectattr('state', 'eq', 'unavailable') | list | count > 0 %}
+              {{ tv_scene if tv_available and normal_last > tv_last and room_lit else normal_scene }}
+    - conditions: '{{ button_event == 2002 }}'
+      sequence:
+      - action: light.turn_off
+        target:
+          area_id: "{{ area_id('Living Room') }}"
+    - conditions: '{{ button_event in [1001, 2001] }}'
+      sequence:
+      - repeat:
+          count: 40
+          sequence:
+          - variables:
+              lit_lights: >-
+                {{ expand(area_entities('Living Room'))
+                   | selectattr('domain', 'eq', 'light')
+                   | selectattr('state', 'eq', 'on')
+                   | selectattr('attributes.brightness', 'number')
+                   | map(attribute='entity_id') | list }}
+          - if: '{{ not lit_lights }}'
+            then:
+            - stop: No dimmable Living Room lights are on
+          - action: light.turn_on
+            target:
+              entity_id: '{{ lit_lights }}'
+            data:
+              brightness_step_pct: '{{ 3 if button_event == 1001 else -3 }}'
+              transition: 0.3
+          - delay:
+              milliseconds: 350
+    # Long release restarts the automation, cancelling the brightness loop.

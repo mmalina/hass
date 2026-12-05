@@ -17,3 +17,20 @@
       brightness: 178
       color_temp_kelvin: 2700
     light.christmas_lights: "on"
+- name: TV
+  entities:
+    light.center: "off"
+    light.hall: "off"
+    light.tv_wall:
+      state: "on"
+      brightness: 8
+    light.tv_lamp:
+      state: "on"
+      brightness: 8
+    light.kitchen_table:
+      state: "on"
+      brightness: 8
+    light.kitchen_unit:
+      state: "on"
+      brightness: 8
+    light.christmas_lights: "on"
