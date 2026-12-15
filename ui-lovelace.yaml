@@ -39,6 +39,35 @@ views:
             icon: mdi:lightbulb-multiple
             heading: Lights
             heading_style: title
+          - type: horizontal-stack
+            cards:
+              - type: button
+                name: All Off
+                icon: mdi:lightbulb-off-outline
+                icon_height: 24px
+                tap_action:
+                  action: perform-action
+                  perform_action: light.turn_off
+                  target:
+                    entity_id: all
+              - type: button
+                name: Normal
+                icon: mdi:lightbulb-outline
+                icon_height: 24px
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.normal
+              - type: button
+                name: TV
+                icon: mdi:television
+                icon_height: 24px
+                tap_action:
+                  action: perform-action
+                  perform_action: scene.turn_on
+                  target:
+                    entity_id: scene.tv
           - type: tile
             features_position: inline
             vertical: false
@@ -267,7 +296,9 @@ views:
           - entities:
               - entity: person.martin
               - entity: switch.home
+              - entity: input_boolean.guests_home
             title: ''
+            show_header_toggle: false
             type: entities
           - type: entities
             entities:
