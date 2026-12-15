@@ -98,6 +98,7 @@ homekit:
       - light.bedroom_nightstand
       - light.hue_go
       - switch.home
+      - input_boolean.guests_home
       - cover.blind1
       - cover.blind2
       - cover.blind3
@@ -147,6 +148,9 @@ input_boolean:
     name: Heat in the morning
     initial: false
     icon: mdi:radiator
+  guests_home:
+    name: Guests Home
+    icon: mdi:account-group
 
 template:
   - binary_sensor:

@@ -57,9 +57,14 @@
     event: sunset
     offset: -00:10:00
   conditions:
-  - condition: state
-    entity_id: person.martin
-    state: home
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: person.martin
+      state: home
+    - condition: state
+      entity_id: input_boolean.guests_home
+      state: 'on'
   actions:
   - action: scene.turn_on
     target:
@@ -160,6 +165,15 @@
     to: not_home
   - trigger: time
     at: '4:00:00'
+    id: scheduled_shutoff
+  conditions:
+  - condition: or
+    conditions:
+    - condition: trigger
+      id: scheduled_shutoff
+    - condition: state
+      entity_id: input_boolean.guests_home
+      state: 'off'
   actions:
   - action: light.turn_off
     entity_id: all
