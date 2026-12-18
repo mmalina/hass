@@ -148,6 +148,9 @@ input_boolean:
     name: Heat in the morning
     initial: false
     icon: mdi:radiator
+  mute_morning_message:
+    name: Mute morning message
+    icon: mdi:message-off-outline
   guests_home:
     name: Guests Home
     icon: mdi:account-group
@@ -195,6 +198,20 @@ template:
       turn_off:
       - action: climate.turn_off
         entity_id: climate.heating
+    - name: Morning message
+      unique_id: morning_message
+      default_entity_id: switch.morning_message
+      icon: mdi:message-text-outline
+      availability: "{{ has_value('input_boolean.mute_morning_message') }}"
+      state: "{{ is_state('input_boolean.mute_morning_message', 'off') }}"
+      turn_on:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.mute_morning_message
+      turn_off:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.mute_morning_message
   - fan:
       - name: "Trainer Fan"
         unique_id: trainer_fan

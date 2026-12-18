@@ -291,6 +291,10 @@ views:
               - entity: automation.turn_off_heating
               - entity: input_datetime.heating_off_time
                 name: At Time
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: switch.morning_message
       - type: vertical-stack
         cards:
           - entities:
