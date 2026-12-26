@@ -144,7 +144,7 @@
     event_type: deconz_event
     event_data:
       id: sound_controller
-  condition: '{{ trigger.event.data.event not in [3001, 2001] }}'
+  condition: '{{ trigger.event.data.event not in [3001, 2001, 1002] }}'
   actions:
   - action: script.turn_off
     data:
@@ -152,23 +152,6 @@
   - action: script.turn_off
     data:
       entity_id: script.volume_down_loop
-- id: sound_controller_switch_yamaha
-  alias: Sound Controller Turn On
-  triggers:
-  - trigger: event
-    event_type: deconz_event
-    event_data:
-      id: sound_controller
-      event: 1002
-  conditions:
-  - condition: state
-    entity_id: media_player.yamaha
-    state: 'off'
-  actions:
-  - action: media_player.turn_on
-    data:
-      entity_id: media_player.yamaha
-  mode: single
 - id: lights_off
   alias: Lights off
   triggers:
@@ -221,35 +204,17 @@
     entity_id: climate.heating
   mode: single
 - id: '1607525870870'
-  alias: Sound Controller Pause/Resume Spotify
+  alias: Sound Controller Pause/Resume Music Assistant
   triggers:
   - trigger: event
     event_type: deconz_event
     event_data:
       id: sound_controller
       event: 1002
-  condition: '{{ is_state_attr(''media_player.yamaha'', ''source'', ''Spotify'') }}'
   actions:
   - action: media_player.media_play_pause
-    data:
-      entity_id: media_player.yamaha
-  mode: single
-- id: '1607526213723'
-  alias: Sound Controller Mute/Unmute
-  triggers:
-  - trigger: event
-    event_type: deconz_event
-    event_data:
-      id: sound_controller
-      event: 1002
-  condition: '{{ not is_state(''media_player.yamaha'', ''off'') and not is_state_attr(''media_player.yamaha'',
-    ''source'', ''Spotify'') }}'
-  actions:
-  - action: media_player.volume_mute
-    data:
-      entity_id: media_player.yamaha
-      is_volume_muted: '{{ is_state_attr(''media_player.yamaha'', ''is_volume_muted'',
-        false) }}'
+    target:
+      entity_id: media_player.yamaha_ma
   mode: single
 - id: nightstand_switch_all_off
   alias: Nightstand Switch Off
