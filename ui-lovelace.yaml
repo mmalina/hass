@@ -4,37 +4,81 @@ views:
     cards:
       - type: vertical-stack
         cards:
-          - entity: media_player.yamaha
-            type: custom:mini-media-player
-            max_volume: '60'
-            shortcuts:
-              columns: 3
-              column_height: 30
-              buttons:
-                - name: A
-                  type: service
-                  id: script.yamaha_set_speaker
+          - type: tile
+            entity: media_player.yamaha_ma
+            name: Music Assistant
+            icon: mdi:music
+            state_content:
+              - media_title
+              - media_artist
+              - state
+            features:
+              - type: media-player-playback
+                controls:
+                  - media_play_pause
+                  - media_next_track
+          - type: tile
+            entity: media_player.yamaha
+            name: Yamaha
+            icon: mdi:power
+            icon_tap_action:
+              action: toggle
+            state_content:
+              - state
+              - source
+              - media_title
+            features_position: inline
+            features:
+              - type: media-player-volume-buttons
+                step: 2
+          - type: horizontal-stack
+            cards:
+              - type: button
+                name: Resume MA
+                icon: mdi:play
+                icon_height: 24px
+                tap_action:
+                  action: perform-action
+                  perform_action: script.yamaha_resume_ma
+              - type: button
+                name: Optical
+                icon: mdi:television
+                icon_height: 24px
+                tap_action:
+                  action: perform-action
+                  perform_action: script.yamaha_change_playback
                   data:
-                    speakerA: 'true'
-                    speakerB: 'false'
-                - name: B
-                  type: service
-                  id: script.yamaha_set_speaker
+                    destination: Optical
+              - type: button
+                name: Worldwide FM
+                icon: mdi:radio
+                icon_height: 24px
+                tap_action:
+                  action: perform-action
+                  perform_action: script.yamaha_change_playback
                   data:
-                    speakerA: 'false'
-                    speakerB: 'true'
-                - name: A+B
-                  type: service
-                  id: script.yamaha_set_speaker
+                    destination: Worldwide FM
+              - type: button
+                name: Radio Wave
+                icon: mdi:radio
+                icon_height: 24px
+                tap_action:
+                  action: perform-action
+                  perform_action: script.yamaha_change_playback
                   data:
-                    speakerA: 'true'
-                    speakerB: 'true'
-                - name: Worldwide FM
-                  type: playlist
-                  id: presets:1
-                - name: Radio Wave
-                  type: playlist
-                  id: presets:2
+                    destination: Radio Wave
+          - type: horizontal-stack
+            cards:
+              - type: tile
+                entity: switch.speaker_a
+                name: Speaker A
+                tap_action:
+                  action: toggle
+              - type: tile
+                entity: switch.speaker_b
+                name: Speaker B
+                tap_action:
+                  action: toggle
           - type: heading
             icon: mdi:lightbulb-multiple
             heading: Lights

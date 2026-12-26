@@ -43,6 +43,119 @@ yamaha_set_speaker:
     data:
       speaker: B
       enable: '{{speakerB}}'
+yamaha_resume_ma:
+  alias: Yamaha Resume Music Assistant
+  mode: single
+  sequence:
+  - if:
+    - condition: template
+      value_template: >-
+        {% set source = state_attr('media_player.yamaha_ma', 'source') %}
+        {{ not is_state('media_player.yamaha_ma', 'off')
+           and source and source != 'Music Assistant Queue'
+           and 'Music Assistant Queue' in (state_attr('media_player.yamaha_ma', 'source_list') or []) }}
+    then:
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.yamaha_ma
+      data:
+        source: Music Assistant Queue
+    - wait_template: "{{ is_state_attr('media_player.yamaha_ma', 'source', 'Music Assistant Queue') }}"
+      timeout: '00:00:05'
+      continue_on_timeout: false
+  - action: media_player.media_play
+    target:
+      entity_id: media_player.yamaha_ma
+yamaha_change_playback:
+  alias: Yamaha Change Playback
+  mode: queued
+  fields:
+    destination:
+      required: true
+      selector:
+        select:
+          options:
+          - Optical
+          - Worldwide FM
+          - Radio Wave
+  variables:
+    radio_presets:
+      Worldwide FM: 1
+      Radio Wave: 2
+  sequence:
+  - condition: template
+    value_template: "{{ destination == 'Optical' or destination in radio_presets }}"
+  - if:
+    - condition: state
+      entity_id: media_player.yamaha_ma
+      state: [playing, paused, buffering]
+    - condition: state
+      entity_id: media_player.yamaha_ma
+      attribute: source
+      state: Music Assistant Queue
+    then:
+    - action: media_player.media_stop
+      target:
+        entity_id: media_player.yamaha_ma
+    - wait_template: >-
+        {{ states('media_player.yamaha_ma') not in ['playing', 'paused', 'buffering']
+           or not is_state_attr('media_player.yamaha_ma', 'source', 'Music Assistant Queue') }}
+      timeout: '00:00:05'
+      continue_on_timeout: false
+    # Music Assistant retains its queue as the active source for five seconds after Stop.
+    - alias: Wait for Music Assistant to release the queue source
+      delay:
+        seconds: 6
+    - if:
+      - condition: state
+        entity_id: media_player.yamaha_ma
+        state: [playing, paused, buffering]
+      - condition: state
+        entity_id: media_player.yamaha_ma
+        attribute: source
+        state: Music Assistant Queue
+      then:
+      - stop: Music Assistant resumed before the source changed
+  - choose:
+    - conditions: "{{ destination == 'Optical' }}"
+      sequence:
+      - action: media_player.turn_on
+        target:
+          entity_id: media_player.yamaha
+      - action: media_player.select_source
+        target:
+          entity_id: media_player.yamaha
+        data:
+          source: Optical
+    default:
+    - if:
+      - condition: state
+        entity_id: media_player.yamaha
+        state: 'off'
+      then:
+      - action: media_player.turn_on
+        target:
+          entity_id: media_player.yamaha
+      - wait_template: >-
+          {{ has_value('media_player.yamaha') and not is_state('media_player.yamaha', 'off') }}
+        timeout: '00:00:20'
+        continue_on_timeout: false
+      - alias: Give Net Radio time to initialize
+        delay:
+          seconds: 2
+    - if:
+      - condition: template
+        value_template: "{{ not is_state_attr('media_player.yamaha_ma', 'source', 'Net Radio') }}"
+      then:
+      - action: media_player.select_source
+        target:
+          entity_id: media_player.yamaha_ma
+        data:
+          source: Net Radio
+        continue_on_error: true
+    - action: rest_command.yamaha_recall_preset
+      data:
+        num: "{{ radio_presets[destination] }}"
 blinds_step_up:
   alias: Blinds Step Up
   sequence:

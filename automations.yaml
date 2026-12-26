@@ -5,24 +5,9 @@
     entity_id: media_player.tv
     to: 'on'
   actions:
-  - if:
-    - condition: state
-      entity_id: media_player.yamaha_ma
-      state: playing
-    then:
-    - action: media_player.media_pause
-      target:
-        entity_id: media_player.yamaha_ma
-      continue_on_error: true
-    - wait_template: "{{ not is_state('media_player.yamaha_ma', 'playing') }}"
-      timeout: '00:00:03'
-      continue_on_timeout: true
-  - action: media_player.turn_on
-    entity_id: media_player.yamaha
-  - action: media_player.select_source
+  - action: script.yamaha_change_playback
     data:
-      entity_id: media_player.yamaha
-      source: Optical
+      destination: Optical
   - action: rest_command.yamaha_set_speaker
     data:
       speaker: A
