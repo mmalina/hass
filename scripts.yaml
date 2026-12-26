@@ -43,16 +43,6 @@ yamaha_set_speaker:
     data:
       speaker: B
       enable: '{{speakerB}}'
-apple_tv_sleep:
-  alias: Apple TV Sleep
-  sequence:
-  - action: remote.send_command
-    target:
-      entity_id: remote.apple_tv
-    data:
-      delay_secs: 1
-      command:
-      - suspend
 blinds_step_up:
   alias: Blinds Step Up
   sequence:

@@ -327,20 +327,6 @@
     data:
       brightness: 24
       color_temp_kelvin: 2203
-- id: airplay_turned_off
-  alias: Airplay Turned Off
-  initial_state: true
-  triggers:
-  - trigger: template
-    value_template: '{{ not is_state_attr(''media_player.apple_tv'', ''app_id'', ''com.apple.TVAirPlay'')
-      }}'
-  actions:
-  - condition: time
-    after: '11:00'
-    before: '13:00'
-  - action: script.turn_on
-    data:
-      entity_id: script.apple_tv_sleep
 - id: armchair_switch_lighting
   alias: Armchair Switch Lighting
   mode: restart
