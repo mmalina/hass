@@ -61,11 +61,6 @@ system_health:
 history:
 
 light:
-  - platform: group
-    name: Bar
-    entities:
-      - light.bar_1
-      - light.bar_2
   - platform: switch
     name: Christmas Lights
     entity_id: switch.tv_corner
