@@ -4,168 +4,176 @@ views:
     cards:
       - type: vertical-stack
         cards:
-          - type: custom:now-playing-card
-            entity: media_player.yamaha_ma
-          - type: tile
-            entity: media_player.yamaha
-            name: Yamaha
-            icon: mdi:power
-            icon_tap_action:
-              action: toggle
-            state_content:
-              - state
-              - source
-            features_position: inline
-            features:
-              - type: media-player-volume-buttons
-                step: 2
-          - type: horizontal-stack
+          - type: custom:framed-stack-card
+            title: Media
+            icon: mdi:music
             cards:
-              - type: button
-                name: Resume MA
-                icon: mdi:play
-                icon_height: 24px
-                tap_action:
-                  action: perform-action
-                  perform_action: script.yamaha_resume_ma
-              - type: button
-                name: Optical
-                icon: mdi:television
-                icon_height: 24px
-                tap_action:
-                  action: perform-action
-                  perform_action: script.yamaha_change_playback
-                  data:
-                    destination: Optical
-              - type: button
-                name: Worldwide FM
-                icon: mdi:radio
-                icon_height: 24px
-                tap_action:
-                  action: perform-action
-                  perform_action: script.yamaha_change_playback
-                  data:
-                    destination: Worldwide FM
-              - type: button
-                name: Radio Wave
-                icon: mdi:radio
-                icon_height: 24px
-                tap_action:
-                  action: perform-action
-                  perform_action: script.yamaha_change_playback
-                  data:
-                    destination: Radio Wave
-          - type: horizontal-stack
-            cards:
+              - type: custom:now-playing-card
+                entity: media_player.yamaha_ma
               - type: tile
-                entity: switch.speaker_a
-                name: Speaker A
-                tap_action:
+                entity: media_player.yamaha
+                keep_frames: true
+                name: Yamaha
+                icon: mdi:power
+                icon_tap_action:
                   action: toggle
-              - type: tile
-                entity: switch.speaker_b
-                name: Speaker B
-                tap_action:
-                  action: toggle
-          - type: heading
+                state_content:
+                  - state
+                  - source
+                features_position: inline
+                features:
+                  - type: media-player-volume-buttons
+                    step: 2
+              - type: horizontal-stack
+                keep_frames: true
+                cards:
+                  - type: button
+                    name: Resume MA
+                    icon: mdi:play
+                    icon_height: 24px
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.yamaha_resume_ma
+                  - type: button
+                    name: Optical
+                    icon: mdi:television
+                    icon_height: 24px
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.yamaha_change_playback
+                      data:
+                        destination: Optical
+                  - type: button
+                    name: Worldwide FM
+                    icon: mdi:radio
+                    icon_height: 24px
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.yamaha_change_playback
+                      data:
+                        destination: Worldwide FM
+                  - type: button
+                    name: Radio Wave
+                    icon: mdi:radio
+                    icon_height: 24px
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.yamaha_change_playback
+                      data:
+                        destination: Radio Wave
+              - type: horizontal-stack
+                keep_frames: true
+                cards:
+                  - type: tile
+                    entity: switch.speaker_a
+                    name: Speaker A
+                    tap_action:
+                      action: toggle
+                  - type: tile
+                    entity: switch.speaker_b
+                    name: Speaker B
+                    tap_action:
+                      action: toggle
+          - type: custom:framed-stack-card
+            title: Lights
             icon: mdi:lightbulb-multiple
-            heading: Lights
-            heading_style: title
-          - type: horizontal-stack
+            keep_frames: true
             cards:
-              - type: button
-                name: All Off
-                icon: mdi:lightbulb-off-outline
-                icon_height: 24px
-                tap_action:
-                  action: perform-action
-                  perform_action: light.turn_off
-                  target:
-                    entity_id: all
-              - type: button
-                name: Normal
-                icon: mdi:lightbulb-outline
-                icon_height: 24px
-                tap_action:
-                  action: perform-action
-                  perform_action: scene.turn_on
-                  target:
-                    entity_id: scene.normal
-              - type: button
-                name: TV
-                icon: mdi:television
-                icon_height: 24px
-                tap_action:
-                  action: perform-action
-                  perform_action: scene.turn_on
-                  target:
-                    entity_id: scene.tv
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.center
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.tv_wall
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.tv_lamp
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.christmas_lights
-            features:
-              - type: toggle
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.kitchen_table
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.kitchen_unit
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.bedroom_nightstand
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.bias_lighting
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.hue_go
-            features:
-              - type: light-brightness
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.hall
-            features:
-              - type: toggle
-          - type: tile
-            features_position: inline
-            vertical: false
-            entity: light.staircase
-            features:
-              - type: light-brightness
+              - type: horizontal-stack
+                cards:
+                  - type: button
+                    name: All Off
+                    icon: mdi:lightbulb-off-outline
+                    icon_height: 24px
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.turn_off
+                      target:
+                        entity_id: all
+                  - type: button
+                    name: Normal
+                    icon: mdi:lightbulb-outline
+                    icon_height: 24px
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.normal
+                  - type: button
+                    name: TV
+                    icon: mdi:television
+                    icon_height: 24px
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.tv
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.center
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.tv_wall
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.tv_lamp
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.christmas_lights
+                features:
+                  - type: toggle
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.kitchen_table
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.kitchen_unit
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.bedroom_nightstand
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.bias_lighting
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.hue_go
+                features:
+                  - type: light-brightness
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.hall
+                features:
+                  - type: toggle
+              - type: tile
+                features_position: inline
+                vertical: false
+                entity: light.staircase
+                features:
+                  - type: light-brightness
       - type: vertical-stack
         cards:
           - type: custom:mini-graph-card

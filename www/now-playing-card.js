@@ -79,7 +79,8 @@ class NowPlayingCard extends HTMLElement {
           width: 100%;
           min-width: 0;
           aspect-ratio: 1;
-          border-radius: 8px;
+          border-radius: 12px;
+          overflow: hidden;
         }
         .cover img {
           position: absolute;
