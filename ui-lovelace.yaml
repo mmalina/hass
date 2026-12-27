@@ -373,9 +373,6 @@ views:
           - min
           - max
         title: Living Room Temperature
-      - type: entities
-        entities:
-          - entity: remote.living_room_2
       - type: media-control
         entity: media_player.yamaha
       - type: media-control
