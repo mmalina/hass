@@ -4,19 +4,8 @@ views:
     cards:
       - type: vertical-stack
         cards:
-          - type: tile
+          - type: custom:now-playing-card
             entity: media_player.yamaha_ma
-            name: Music Assistant
-            icon: mdi:music
-            state_content:
-              - media_title
-              - media_artist
-              - state
-            features:
-              - type: media-player-playback
-                controls:
-                  - media_play_pause
-                  - media_next_track
           - type: tile
             entity: media_player.yamaha
             name: Yamaha
@@ -26,7 +15,6 @@ views:
             state_content:
               - state
               - source
-              - media_title
             features_position: inline
             features:
               - type: media-player-volume-buttons
