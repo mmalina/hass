@@ -38,6 +38,7 @@ sensor:
       - time
   - platform: rest
     name: Outside Temperature
+    unique_id: outside_temperature
     resource: http://local-zabiny-temp/temp.json
     unit_of_measurement: "°C"
     value_template: '{{ value_json.temp }}'
