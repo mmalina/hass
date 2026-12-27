@@ -1,6 +1,4 @@
 media_player.yamaha:
   device_class: receiver
-sensor.0x00158d0004873fc9_temperature:
-  friendly_name: Bedroom Temperature
 automation.turn_off_heating:
   icon: mdi:radiator-off
