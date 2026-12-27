@@ -19,7 +19,7 @@ zone:
     latitude: !secret work_latitude
     longitude: !secret work_longitude
     radius: 100
-    icon: mdi:office
+    icon: mdi:office-building
 
 # Configure a default setup of Home Assistant (frontend, api, etc)
 default_config:
